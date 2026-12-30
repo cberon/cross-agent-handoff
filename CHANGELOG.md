@@ -43,6 +43,7 @@ Claude Code routing through a `CLAUDE.md` import, a writer check in the changed-
 escaped inject output (F14) and the current Antigravity inject field.
 
 Changed (guidance):
+
 - Initialization for Claude Code now adds an `@AGENTS.md` line to the project-root `CLAUDE.md`
   (or creates `CLAUDE.md` with only that line) and keeps its other lines. Claude Code reads
   `AGENTS.md` by default only when no `CLAUDE.md` or `CLAUDE.local.md` applies, so in projects
@@ -72,6 +73,7 @@ Changed (guidance):
   folders are unchanged; Gemini CLI notes the move of unpaid-tier users to Antigravity CLI.
 
 Fixed:
+
 - `inject` escapes control characters (newlines, terminal escapes, Unicode line separators) in
   everything it prints, so a file name can no longer add a fake `WARNING:` line to the resume
   context (audit finding F14).
@@ -91,6 +93,7 @@ Four small fixes found by the audit of v0.2.1 (F28 to F30, F33). Checkpoint form
 and guidance are unchanged.
 
 Fixed:
+
 - A wrongly typed value in `.handoff/config.json` (for example a string for `window_minutes`)
   no longer cost `inject` its whole output: the value is ignored with a warning naming the key and
   the default stays.
@@ -111,6 +114,7 @@ Compaction and the clock, measured in a live trial, plus tools that say where a 
 long. The checkpoint format `cross-agent-handoff/1` is unchanged and nothing needs enabling.
 
 Changed (guidance):
+
 - The routing block grows by 27 words (155 counted with its marker lines, from 128): "Run
   `date -Iseconds` and paste the result into updated_at; never estimate it" and "If HANDOFF.md is
   over 1,200 words, compact it in the same save: one line per finished item; keep open items,
@@ -128,6 +132,7 @@ Changed (guidance):
 - `references/agents.md`: host memory must not be the only owner of a decision or status.
 
 Added:
+
 - `check`, `save` and the resume context say where a checkpoint is long: prose before the first
   section (over 100 words), sections outside the template (over 200 words), Recent outcomes with
   more than 8 entries, a Next section over 150 words, and the three largest sections once over
@@ -145,6 +150,7 @@ Small fixes deferred from v0.2.2 (audit findings F08, F13 rest, F23). The checkp
 the routing block are unchanged.
 
 Fixed:
+
 - Hook commands for Claude Code now use `${CLAUDE_PROJECT_DIR}`, the form Claude Code rewrites
   when hooks run in PowerShell; the bare `$CLAUDE_PROJECT_DIR` written before resolved to nothing
   there (not tested on Windows). `hooks.py install` refuses a project or skill path containing
@@ -158,6 +164,7 @@ Fixed:
   unchanged.
 
 Changed (guidance):
+
 - `SKILL.md` asks for an edit tool that fails when the old text is missing and a reread after a
   full-file rewrite, because a silent no-op leaves a stale line and a rewrite can overwrite
   another writer's edit.
@@ -171,6 +178,7 @@ Fixes from an audit of the skill against its use in four real projects
 ([evidence](docs/evidence/audit-2026-11-26.md)). The checkpoint format is unchanged.
 
 Changed (guidance):
+
 - The routing block grows by about 34 words: keep the checkpoint near 1,200 words, reconcile open
   items with files, Git and owner answers, save owner questions and answers before the final
   message, take `updated_at` from `date -Iseconds`, check for other writers before marking
@@ -183,6 +191,7 @@ Changed (guidance):
 - README no longer says two agents "never write at once": the lock is advisory.
 
 Fixed:
+
 - `inject.py` printed no running operation when the label was a list item, bold, or had its
   details on following lines; it now prints those lines and cuts each printed line at 300
   characters, so one unwrapped paragraph cannot flood a session start.
@@ -204,6 +213,7 @@ change agent behavior: the audit read one reader per variant and no live trial h
 ## 0.2.1 (2026-11-10)
 
 Changed (token budget; checkpoint format unchanged):
+
 - Inject resume context warns when the checkpoint exceeds the 1,200-word reading target,
   so the next agent compacts it instead of only `handoff.py check` reporting it.
 - SKILL.md: between-step saves update only changed sections; the full compaction and reread
@@ -217,6 +227,7 @@ Built for rotating agents and accounts on one project, including media work. Eve
 is opt-in; updating the skill alone keeps v0.1.1 behavior apart from guidance text.
 
 Added:
+
 - Mechanical snapshots (`scripts/snapshot.py`) and resume context (`scripts/inject.py`).
   Inject warns when files or commits are newer than the checkpoint, on any host.
 - Opt-in hooks (`scripts/hooks.py`) for Claude Code (including `StopFailure` on rate limits),
@@ -229,6 +240,7 @@ Added:
 - References: `hooks.md`, `lock.md`, `profiles.md`. Live-trial kit in `docs/evidence/`.
 
 Changed:
+
 - Guidance: checkpoint after every completed step; record command, output path and start
   time before long operations.
 - CI runs Ubuntu, macOS and Windows on Python 3.9 and 3.14 (six jobs).

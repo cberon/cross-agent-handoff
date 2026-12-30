@@ -1,0 +1,10 @@
+{
+  "globs": [
+    "**/*.md",
+    "#node_modules"
+  ],
+  "ignores": [
+    "HANDOFF.md",
+    "node_modules/**"
+  ]
+}
