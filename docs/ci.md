@@ -26,7 +26,9 @@ update.
 Markdown uses a separate `Markdown` job. It installs the exact development
 dependency from `package-lock.json` with `npm ci`, then runs `npm run lint:md`.
 The VS Code extension recommendation reads the same `.markdownlint.jsonc`
-configuration, so editor and CI diagnostics use one profile.
+configuration, so editor and CI diagnostics use one profile. CLI linting excludes
+`HANDOFF.md` because agents rewrite the live checkpoint, plus `AGENTS.md` and
+`skills/` while their separate formatting changes remain under review.
 
 CI does not establish model compliance, actual host discovery, remote web link availability, all Markdown anchor validity, every operating system/version, or factual truth inside a checkpoint. Native Claude plugin validation can also be run locally with `claude plugin validate .`; it is not a dependency of the hosted workflow.
 

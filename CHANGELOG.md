@@ -10,6 +10,7 @@ session's files, a helper that no longer rejects adapted checkpoints, and a fix 
 output. [Release notes](docs/releases/v0.3.3.md).
 
 Fixed:
+
 - Git output is decoded the way file names are, not with the locale's encoding. On Windows with an
   ANSI code page, and under a non-UTF-8 locale, `inject.py` could report committed, unchanged
   non-ASCII files as changed, garble non-ASCII commit subjects or, in a forced EUC-KR locale on
@@ -28,6 +29,7 @@ Fixed:
   longer skips the `writer: none` check.
 
 Changed (guidance):
+
 - The routing block names the five `task_status` values and says to ask the owner before editing
   another session's files, whatever the elapsed time. It stays under 160 words, so older wording is
   shorter. The trial found a benefit on Codex and Claude Code, none on Antigravity.
